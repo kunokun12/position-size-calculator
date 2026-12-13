@@ -1,21 +1,48 @@
-# Position Size Calculator for Traders
+# Position Size Calculator
 
-I made this to make trading easier and I'll add more features to this program to make it more functional than calculating position size.
+An interactive Jupyter Notebook calculator for risk-managed position sizing and trade setup analysis across Long and Short trades.
 
-# HOW TO RUN THIS PROGRAM:
-1. Download Open in Colab extension:
+## Features
 
-Firefox: https://addons.mozilla.org/en-US/firefox/addon/open-in-colab/?utm_source=addons.mozilla.org&utm_medium=referral&utm_content=search
+- **Interactive Input Validation:** Prompts for Trading Account Size, Entry Price, Stop-Loss Price, and Maximum Risk %, re-prompting on invalid numeric input.
+- **Long & Short Position Sizing:** Calculates risk amount and exact unit/coin quantity based on trade direction:
+  - **Risk Amount:** `Account Size * (Max Risk % / 100)`
+  - **Long Position Size:** `Risk Amount / (Entry Price - Stop-Loss Price)`
+  - **Short Position Size:** `Risk Amount / (Stop-Loss Price - Entry Price)`
+- **Structured Trade Summary:** Displays entry price, stop-loss price, max risk percentage, dollar risk amount, and units to buy in a clean `pandas` summary output.
 
-Google Chrome: https://chrome.google.com/webstore/detail/open-in-colab/iogfkhleblhcpcekbiedikdehleodpjo?hl=en
+## Tech Stack
 
-2. Click position-size-calculator.ipynb
-3. Click the Open in Colab extension.
-4. You'll be redirected in Google Colab website, just press Ctrl + F9 to run the program.
+- **Language:** Python 3
+- **Environment:** Jupyter Notebook / Google Colab
+- **Libraries:** `pandas`
 
-# Features to add in the future:
-1. Trading Journal
-2. PNL Calculator
-3. Updated Crypto or Stocks List and maybe connected to the journal
+## Setup Instructions
 
-"FEEL FREE TO COMMENT MORE FEATURES YOU WANT TO ADD. ^_^"
+### Option 1: Run Locally
+
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/kunokun12/position-size-calculator.git
+   cd position-size-calculator
+   ```
+2. Install dependencies:
+   ```bash
+   pip install pandas jupyter
+   ```
+3. Launch Jupyter Notebook and open `position size.ipynb`:
+   ```bash
+   jupyter notebook
+   ```
+4. Run all cells and enter your account size, entry price, stop-loss price, maximum risk percentage, and trade direction (`Long` or `Short`).
+
+### Option 2: Run in Google Colab
+
+1. Open [position size.ipynb](position%20size.ipynb) in Google Colab (or upload it directly to [colab.research.google.com](https://colab.research.google.com/)).
+2. Press `Ctrl + F9` (`Runtime` → `Run all`) and fill in the prompts.
+
+## Roadmap
+
+- Integrated trading journal
+- Profit and Loss (PnL) calculator
+- Live crypto and equity ticker lookup
